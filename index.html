@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b100f">
+  <meta name="description" content="휴대폰의 실제 조도 센서(lux)만 사용하는 센서 전용 웹 노출계. 카메라 측광이나 임의의 측정값을 사용하지 않습니다.">
+  <title>LUMA SENSOR — 조도 센서 전용 노출계</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090e0d;--panel:#141b1a;--panel2:#1a2421;--line:#2b3933;--text:#f3f7f0;--sub:#a5b5ab;--muted:#82978b;--accent:#d6fd91;--accent2:#a9db62;--error:#ffb8a8;--radius:21px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 57% -18%,#213528 0%,transparent 42%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,select,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px} .shell{max-width:1080px;margin:0 auto;padding:27px 25px 54px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:51px}.brand{display:flex;align-items:center;gap:12px}.logo{width:40px;height:40px;border:2px solid var(--accent);border-radius:12px;display:grid;place-items:center;transform:rotate(-9deg);position:relative}.logo:after{content:"";position:absolute;width:8px;height:6px;right:4px;top:-7px;border:2px solid var(--accent);border-radius:2px}.logo:before{content:"";width:16px;height:16px;border:2px solid var(--accent);border-radius:50%}.brand b{font-size:19px;letter-spacing:.17em}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.22em;margin-top:5px}.top-tag{font-size:10px;letter-spacing:.11em;color:#b6c4bb;display:flex;align-items:center;gap:7px;text-align:right}.dot{height:6px;width:6px;background:#697d6f;border-radius:50%;display:inline-block}.dot.live{background:var(--accent);box-shadow:0 0 10px #cfff8d8e}.heading{margin-bottom:29px}.eyebrow{font-size:11px;letter-spacing:.23em;font-weight:730;color:var(--accent);margin:0 0 13px}.heading h1{font-size:clamp(36px,5.5vw,62px);letter-spacing:-.06em;line-height:1.13;font-weight:700;margin:0}.heading .desc{color:var(--sub);font-size:14px;line-height:1.75;margin:16px 0 0;max-width:630px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,.9fr);align-items:start;gap:19px}.right{display:grid;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 21px;border-bottom:1px solid var(--line)}.kicker{letter-spacing:.14em;font-size:11px;font-weight:750}.chip{padding:6px 9px;border:1px solid #425349;border-radius:80px;font-size:10px;display:flex;gap:6px;align-items:center;color:#a7b6ab;white-space:nowrap}.chip.good{color:var(--accent);border-color:#496b3a}.chip.bad{color:var(--error);border-color:#815249}.dial-area{height:390px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#23342b 0%,#17221d 37%,#0d1513 83%)}.dial-area:before,.dial-area:after{content:"";position:absolute;inset:0;pointer-events:none}.dial-area:before{background:linear-gradient(90deg,transparent calc(50% - .5px),#52725333 50%,transparent calc(50% + .5px)),linear-gradient(0deg,transparent calc(50% - .5px),#52725333 50%,transparent calc(50% + .5px))}.dial-area:after{background:radial-gradient(circle,transparent 52%,#0c111063 100%)}.circle{width:min(320px,82%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1;background:conic-gradient(from 210deg,var(--accent) 0deg,var(--accent) var(--angle,0deg),#3c5240 var(--angle,0deg),#3c5240 300deg,transparent 300deg);filter:drop-shadow(0 0 19px #c3fd7512)}.circle:before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 45% 28%,#25392e,#131f19 72%);border:1px solid #416347}.circle:after{content:"";position:absolute;inset:26px;border:1px dashed #7b9a7447;border-radius:50%}.inner{position:relative;z-index:2;text-align:center;padding:20px}.inner svg{height:34px;width:34px;color:var(--accent);margin-bottom:11px;opacity:.8}.inner .number{font-size:clamp(49px,7vw,80px);font-weight:650;letter-spacing:-.065em;line-height:1;font-variant-numeric:tabular-nums;max-width:240px}.inner .unit{font-size:15px;letter-spacing:.13em;color:var(--sub);margin-top:9px}.inner .note{font-size:10px;letter-spacing:.13em;color:var(--accent);margin-top:15px}.cross-top,.cross-bottom{position:absolute;z-index:2;font-size:10px;letter-spacing:.1em;color:#a9c2b0;left:21px}.cross-top{top:20px}.cross-bottom{bottom:19px;color:#7f9988}.controls{padding:16px;display:grid;grid-template-columns:1fr auto;gap:9px}.btn{border:1px solid #36443b;background:#222e28;color:var(--text);font-size:12px;font-weight:700;border-radius:11px;min-height:49px;padding:12px 17px;transition:transform .16s,background .16s}.btn:active{transform:scale(.98)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#1a2a15}.btn.primary:hover{background:#e5ffb1}.btn.icon{min-width:62px}.btn:disabled{cursor:not-allowed}.btn svg{width:17px;height:17px;vertical-align:middle;margin-right:6px}.control-note{padding:0 18px 18px;font-size:11px;line-height:1.55;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:12px}.reading-panel{padding:22px 22px 18px}.eyeline{display:flex;justify-content:space-between;gap:10px;align-items:center}.reading-panel .small-title{font-size:11px;letter-spacing:.14em;color:#b0bcb3;font-weight:750}.pill{font-size:10px;border:1px solid #506540;border-radius:70px;padding:5px 9px;color:var(--accent)}.ev-row{display:flex;align-items:baseline;gap:10px;margin:19px 0 9px}.ev-row b{font-size:clamp(62px,9vw,87px);letter-spacing:-.08em;font-weight:630;line-height:1;font-variant-numeric:tabular-nums}.ev-row small{font-size:15px;color:var(--sub)}.fine{font-size:11px;color:var(--sub);line-height:1.65}.mini-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:22px;padding-top:18px;gap:17px}.mini-grid>div+div{border-left:1px solid var(--line);padding-left:18px}.mini-grid label{display:block;color:var(--muted);font-size:10px;line-height:1.4}.mini-grid strong{display:block;margin-top:8px;font-size:20px;font-variant-numeric:tabular-nums;font-weight:550}.history{padding:20px 22px 19px}.history-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}.history-top span:last-child{color:var(--muted);font-size:10px}.history canvas{display:block;width:100%;height:117px}.history-ends{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted);margin-top:6px}.exposure{padding:21px 22px}.exposure-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.exposure .tag{border:1px solid #4b5c4c;padding:6px 9px;color:var(--sub);border-radius:90px;font-size:10px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.field label{display:block;color:#b9c5bb;font-size:11px;margin-bottom:9px}.field select,.field input{height:46px;background:#222e29;border:1px solid #415147;color:var(--text);width:100%;border-radius:10px;padding:0 13px;font-size:14px;font-weight:600;outline-offset:3px}.field select{color-scheme:dark}.result{margin-top:15px;padding:17px 16px;background:#273627;border:1px solid #45583d;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:16px}.result span{font-size:11px;color:#bed0b7}.result strong{font-size:21px;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.02em}.cal-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:21px}.cal-row label{font-size:11px;color:var(--sub)}.stepper{display:flex;align-items:center;gap:8px}.stepper button{border:1px solid #4a5d4d;border-radius:8px;height:35px;width:35px;background:#27362d;color:var(--accent);font-size:21px}.stepper output{min-width:61px;text-align:center;font-variant-numeric:tabular-nums;font-size:13px}.info{display:flex;gap:11px;background:#111a16;border:1px solid #273b2e;border-radius:12px;padding:15px;margin-top:20px}.info svg{flex-shrink:0;width:17px;height:17px;color:var(--accent)}.info p{color:#9faea3;font-size:11px;line-height:1.75;margin:0}.availability{margin-top:19px;padding:21px 22px}.availability-head{display:flex;gap:10px;align-items:center}.availability-head svg{width:19px;height:19px;color:var(--accent)}.availability h2{font-size:13px;margin:0;letter-spacing:.02em}.availability p{font-size:12px;line-height:1.7;color:#adbbb0;margin:11px 0 0}.availability.error{border-color:#76534e;background:#221a19}.availability.error .availability-head svg{color:var(--error)}.availability.error h2{color:#ffcec5}.availability.success{border-color:#4b6f41;background:#19251b}.footer{display:flex;justify-content:space-between;gap:10px;margin-top:44px;padding-top:25px;border-top:1px solid #25342c;font-size:10px;letter-spacing:.06em;color:#718679;line-height:1.7}.footer b{color:var(--accent);font-weight:500}.sr-only{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden;white-space:nowrap}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,15px);background:#25332b;color:var(--text);border:1px solid #557349;border-radius:12px;padding:12px 18px;font-size:12px;box-shadow:0 12px 45px #0009;opacity:0;transition:opacity .2s,transform .2s;z-index:99;max-width:calc(100% - 28px);pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:730px){.shell{padding:24px 18px 35px}.top{margin-bottom:35px}.top-tag{font-size:9px}.heading{margin-bottom:24px}.heading h1{font-size:clamp(38px,11vw,52px)}.heading .desc{font-size:13px}.layout{grid-template-columns:1fr;gap:16px}.right{gap:16px}.dial-area{height:360px}.circle{width:min(305px,80%)}.footer{flex-direction:column;gap:6px;margin-top:34px}}@media(max-width:365px){.shell{padding-left:12px;padding-right:12px}.dial-area{height:325px}.circle{width:270px}.inner .number{font-size:60px}.reading-panel,.exposure,.history{padding-left:17px;padding-right:17px}.top-tag{max-width:95px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><div class="logo" aria-hidden="true"></div><div><b>LUMA<span style="color:var(--accent)">.</span></b><small>SENSOR LIGHT METER</small></div></div>
+      <div class="top-tag"><span id="headerDot" class="dot"></span><span id="headerStatus">SENSOR ONLY · OFFLINE</span></div>
+    </header>
+    <section class="heading"><p class="eyebrow">01 / AMBIENT LIGHT</p><h1>빛을 숫자로.<br>센서로 직접 측정<span style="color:var(--accent)">.</span></h1><p class="desc">카메라 대신 휴대폰의 조도 센서에서 <strong style="color:#e7f5e7">실제 lux 값</strong>을 읽습니다. 측정값이 확인된 기기에서만 노출계가 활성화됩니다.</p></section>
+    <div class="layout">
+      <div>
+        <section class="panel" aria-label="조도 센서 측정">
+          <div class="panel-head"><span class="kicker">LIVE SENSOR <span style="font-weight:400;color:var(--muted)">/ LUX</span></span><span class="chip" id="sensorChip"><span class="dot" id="chipDot"></span><span id="sensorLabel">연결 전</span></span></div>
+          <div class="dial-area"><span class="cross-top">LUMA / PHYSICAL SENSOR</span><div class="circle" id="dial"><div class="inner"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="16" r="7"></circle><path d="M16 1.8v5M16 25.2v5M1.8 16h5M25.2 16h5M6 6l3.5 3.5M22.5 22.5 26 26M26 6l-3.5 3.5M9.5 22.5 6 26"></path></svg><div class="number" id="luxNumber" aria-live="polite">—</div><div class="unit">LUX · lx</div><div class="note" id="readingState">SENSOR NOT CONNECTED</div></div></div><span class="cross-bottom">INCIDENT LIGHT / DEVICE FACING</span></div>
+          <div class="controls"><button id="connectBtn" class="btn primary" type="button">센서 연결하기</button><button id="holdBtn" class="btn icon" type="button" disabled aria-pressed="false" title="측정값 고정">HOLD</button></div>
+          <div class="control-note"><span>📡 기기 자체 센서 데이터만 사용</span><span id="lastRead">—</span></div>
+        </section>
+        <section class="panel availability" id="availability" role="status" aria-live="polite"><div class="availability-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><h2 id="availabilityTitle">기기 호환성 확인</h2></div><p id="availabilityText">브라우저가 조도 센서 접근을 지원하는지 확인합니다. 센서를 연결하면 실제 측정값이 들어올 때만 노출계를 사용할 수 있습니다.</p></section>
+      </div>
+      <div class="right">
+        <section class="panel reading-panel" aria-label="EV 환산 결과"><div class="eyeline"><span class="small-title">EXPOSURE VALUE</span><span class="pill" id="evPill">SENSOR REQUIRED</span></div><div class="ev-row"><b id="evNumber">—</b><small>EV100</small></div><div class="fine">조도 센서 기반 입사광 노출값 추정 · 보정 상수 C=250</div><div class="mini-grid"><div><label>광량 상태</label><strong id="lightCondition">측정 대기</strong></div><div><label>센서 상태</label><strong id="sensorHealth">연결 전</strong></div></div></section>
+        <section class="panel history" aria-label="조도 변화 그래프"><div class="history-top"><span class="kicker">LIGHT HISTORY</span><span>최근 최대 60개 측정값</span></div><canvas id="historyCanvas" aria-label="시간별 조도 변화 그래프" role="img"></canvas><div class="history-ends"><span>EARLIER</span><span id="rangeLabel">0 – 0 lx</span><span>NOW</span></div></section>
+        <section class="panel exposure" aria-label="셔터스피드 계산기"><div class="exposure-heading"><span class="kicker">EXPOSURE GUIDE</span><span class="tag">SENSOR ESTIMATE</span></div><div class="fields"><div class="field"><label for="isoSelect">ISO 감도</label><select id="isoSelect"><option>25</option><option>50</option><option selected>100</option><option>200</option><option>400</option><option>800</option><option>1600</option><option>3200</option><option>6400</option></select></div><div class="field"><label for="apertureSelect">조리개</label><select id="apertureSelect"><option value="1.4">f/1.4</option><option value="2">f/2</option><option value="2.8">f/2.8</option><option value="4">f/4</option><option value="5.6" selected>f/5.6</option><option value="8">f/8</option><option value="11">f/11</option><option value="16">f/16</option><option value="22">f/22</option></select></div></div><div class="result"><span>추천 셔터스피드</span><strong id="shutterValue">센서 필요</strong></div><div class="cal-row"><label>노출 보정 (EV)</label><div class="stepper"><button id="minus" type="button" aria-label="보정값 0.3EV 감소">−</button><output id="offset" aria-live="polite">+0.0</output><button id="plus" type="button" aria-label="보정값 0.3EV 증가">+</button></div></div><div class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><p>Lux는 실제 센서가 측정하지만 EV와 셔터속도는 추정값입니다. 센서 위치, 빛의 입사 방향, 기기별 오차로 달라질 수 있습니다. 스팟 측광은 지원하지 않습니다. 카메라는 사용하지 않습니다.</p></div></section>
+      </div>
+    </div>
+    <footer class="footer"><span>LUMA SENSOR / LIGHT METER <b>●</b> SENSOR-ONLY MODE</span><span>NO CAMERA · NO UPLOAD · LOCAL PROCESSING</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+  (() => {
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const ui = {connect:$('connectBtn'),hold:$('holdBtn'),headerDot:$('headerDot'),headerStatus:$('headerStatus'),
+      chip:$('sensorChip'),chipDot:$('chipDot'),sensorLabel:$('sensorLabel'),dial:$('dial'),lux:$('luxNumber'),readingState:$('readingState'),lastRead:$('lastRead'),
+      availability:$('availability'),availabilityTitle:$('availabilityTitle'),availabilityText:$('availabilityText'),
+      ev:$('evNumber'),evPill:$('evPill'),condition:$('lightCondition'),health:$('sensorHealth'),
+      canvas:$('historyCanvas'),rangeLabel:$('rangeLabel'),iso:$('isoSelect'),aperture:$('apertureSelect'),shutter:$('shutterValue'),minus:$('minus'),plus:$('plus'),offset:$('offset'),toast:$('toast')};
+    const settings = {iso:100,aperture:5.6,offset:0};
+    try { const saved=JSON.parse(localStorage.getItem('luma-sensor-settings')||'{}'); if([25,50,100,200,400,800,1600,3200,6400].includes(Number(saved.iso)))settings.iso=Number(saved.iso); if([1.4,2,2.8,4,5.6,8,11,16,22].includes(Number(saved.aperture)))settings.aperture=Number(saved.aperture); if(Number.isFinite(saved.offset))settings.offset=Math.max(-5,Math.min(5,Math.round(saved.offset*10)/10)); }catch(_){}
+    ui.iso.value=String(settings.iso);ui.aperture.value=String(settings.aperture);
+    const state = {sensor:null,connecting:false,connected:false,held:false,lux:null,history:[],watchdog:null,waitTimer:null,lastAt:null,toastTimer:null};
+    const shutterOptions=[30,15,8,4,2,1,.5,.25,1/8,1/15,1/30,1/60,1/125,1/250,1/500,1/1000,1/2000,1/4000,1/8000];
+    function save(){try{localStorage.setItem('luma-sensor-settings',JSON.stringify(settings));}catch(_){}}
+    function toast(s){ui.toast.textContent=s;ui.toast.classList.add('show');clearTimeout(state.toastTimer);state.toastTimer=setTimeout(()=>ui.toast.classList.remove('show'),3300);}
+    function status(title,text,type='info'){
+      ui.availabilityTitle.textContent=title;ui.availabilityText.textContent=text;ui.availability.classList.toggle('success',type==='success');ui.availability.classList.toggle('error',type==='error');
+    }
+    function capabilities(){
+      if(!window.isSecureContext)return {ok:false,title:'보안 연결이 필요합니다',text:'조도 센서 API는 HTTPS 또는 localhost에서만 사용할 수 있습니다. 웹사이트를 HTTPS로 배포해 주세요.'};
+      if(typeof window.AmbientLightSensor!=='function')return {ok:false,title:'이 브라우저에서는 사용할 수 없습니다',text:'조도 센서가 장착된 휴대폰이라도 브라우저가 AmbientLightSensor API를 제공하지 않으면 읽을 수 없습니다. iPhone Safari와 일반 Android Chrome에서는 대부분 이 기능을 사용할 수 없습니다.'};
+      return {ok:true};
+    }
+    function formatLux(value){if(value===null)return '—';if(value>=100000)return Math.round(value).toLocaleString('ko-KR');if(value>=100)return Math.round(value).toLocaleString('ko-KR');if(value>=10)return value.toFixed(1).replace(/\.0$/,'');return value.toFixed(2).replace(/0+$/,'').replace(/\.$/,'');}
+    function condition(lux){if(lux<10)return '매우 어두움';if(lux<100)return '어두움';if(lux<1000)return '실내 조명';if(lux<10000)return '밝은 환경';if(lux<50000)return '매우 밝음';return '강한 일광';}
+    function setConnectedUI(){
+      const c=state.connected;
+      const available=capabilities().ok;
+      ui.connect.textContent=!available?'센서 API 미지원':state.connecting?'센서 연결 중...':c?'센서 연결 해제':'센서 연결하기';
+      ui.connect.disabled=state.connecting||!available;
+      ui.hold.disabled=!c;ui.hold.textContent=state.held?'RESUME':'HOLD';ui.hold.setAttribute('aria-pressed',String(state.held));
+      ui.chip.classList.toggle('good',c);ui.chip.classList.toggle('bad',!c&&!capabilities().ok);
+      ui.headerDot.classList.toggle('live',c);ui.chipDot.classList.toggle('live',c);
+      ui.sensorLabel.textContent=state.connecting?'연결 중':c?(state.held?'고정됨':'실시간 측정'):'연결 전';
+      ui.headerStatus.textContent=c?'REAL SENSOR · LIVE':'SENSOR ONLY · OFFLINE';
+      ui.readingState.textContent=c?(state.held?'MEASUREMENT HELD':'READING FROM SENSOR'):'SENSOR NOT CONNECTED';
+      ui.health.textContent=c?(state.held?'HOLD':'정상'):'연결 전';
+      ui.lastRead.textContent=c&&state.lastAt?new Date(state.lastAt).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'—';
+    }
+    function stopSensor(keepNotice=false){
+      clearTimeout(state.waitTimer);clearInterval(state.watchdog);
+      const s=state.sensor;state.sensor=null;
+      if(s){try{s.stop()}catch(_){}}
+      state.connecting=false;state.connected=false;state.held=false;state.lux=null;state.lastAt=null;state.history=[];
+      setConnectedUI();render();
+      if(!keepNotice)status('연결 대기','조도 센서 접근이 가능한 브라우저에서 센서 연결하기를 누르세요. 실제 측정값이 수신된 경우에만 노출계가 활성화됩니다.');
+    }
+    function fail(error){
+      const name=error&&error.name;
+      stopSensor(true);
+      let title='조도 센서에 연결하지 못했습니다';
+      let detail='기기에 조도 센서가 없거나 운영체제에서 센서값을 제공하지 않을 수 있습니다. 브라우저 및 기기 호환성을 확인해 주세요.';
+      if(name==='NotAllowedError'||name==='SecurityError'){title='센서 권한이 거부되었거나 차단되었습니다';detail='브라우저의 센서 접근 권한 및 사이트 보안 설정을 확인해 주세요. HTTPS와 적절한 Permissions-Policy 설정이 필요합니다.';}
+      if(name==='NotReadableError'){title='센서 값을 읽을 수 없습니다';detail='센서가 다른 기능에 의해 사용 중이거나 운영체제가 접근을 제공하지 않을 수 있습니다.';}
+      if(name==='TimeoutError'){title='센서가 응답하지 않습니다';detail='12초 동안 실제 lux 측정값을 받지 못했습니다. 장치에 센서가 없거나 브라우저 접근이 차단된 경우일 수 있습니다.';}
+      status(title,detail,'error');toast(title);
+    }
+    async function connect(){
+      if(state.connected||state.connecting){stopSensor();return;}
+      const cap=capabilities();if(!cap.ok){status(cap.title,cap.text,'error');return;}
+      state.connecting=true;setConnectedUI();status('센서 연결 시도 중','브라우저 권한과 하드웨어 센서 상태를 확인합니다. 실제 lux 측정값이 수신되어야 연결이 완료됩니다.');
+      try{
+        if(navigator.permissions&&navigator.permissions.query){
+          try{const p=await navigator.permissions.query({name:'ambient-light-sensor'});if(p.state==='denied'){const e=new Error('denied');e.name='NotAllowedError';throw e;}}
+          catch(e){if(e.name==='NotAllowedError')throw e;/* Some browsers do not recognize this permission name. */}
+        }
+        if(!state.connecting)return;
+        const sensor=new window.AmbientLightSensor({frequency:2});state.sensor=sensor;
+        sensor.addEventListener('reading',()=>{
+          if(state.sensor!==sensor)return;
+          const lux=sensor.illuminance;
+          if(typeof lux!=='number'||!Number.isFinite(lux)||lux<0)return;
+          state.lastAt=Date.now();
+          if(!state.connected){state.connected=true;state.connecting=false;clearTimeout(state.waitTimer);status('실제 센서 측정 중','휴대폰 조도 센서에서 lux 값이 정상적으로 들어오고 있습니다. 센서가 빛을 받는 방향을 확인해 주세요.','success');}
+          if(!state.held){state.lux=lux;state.history.push(lux);if(state.history.length>60)state.history.shift();render();}
+          setConnectedUI();
+        });
+        sensor.addEventListener('error',event=>{if(state.sensor===sensor)fail(event.error||new Error('sensor error'));});
+        state.waitTimer=setTimeout(()=>{if(state.sensor===sensor&&!state.connected){const e=new Error('No readings');e.name='TimeoutError';fail(e);}},12000);
+        sensor.start();
+        state.watchdog=setInterval(()=>{if(state.connected&&!document.hidden&&state.lastAt&&Date.now()-state.lastAt>20000){const e=new Error('Sensor stale');e.name='TimeoutError';fail(e);}},4000);
+      }catch(e){fail(e);}
+    }
+    function displayShutter(t){
+      if(!Number.isFinite(t)||t<=0)return '—';
+      if(t>30)return `${t>=100?Math.round(t):t.toFixed(1)}s 이상`;
+      if(t<1/8000)return `1/${Math.round(1/t).toLocaleString('ko-KR')}s`;
+      let best=shutterOptions[0],delta=Infinity;
+      for(const v of shutterOptions){const diff=Math.abs(Math.log2(v/t));if(diff<delta){best=v;delta=diff;}}
+      return best>=1?`${best}s`:`1/${Math.round(1/best)}s`;
+    }
+    function render(){
+      const lux=state.connected?state.lux:null;
+      ui.lux.textContent=formatLux(lux);
+      const pct=lux===null?0:Math.max(0,Math.min(1,(Math.log10(lux+1)/5)));
+      ui.dial.style.setProperty('--angle',`${Math.round(pct*300)}deg`);
+      ui.condition.textContent=lux===null?'측정 대기':condition(lux);
+      if(lux===null||lux<=0){ui.ev.textContent='—';ui.evPill.textContent=lux===0?'0 LX':'SENSOR REQUIRED';ui.shutter.textContent=lux===0?'측정 하한':'센서 필요';}
+      else{
+        // Incident-light meter approximation, ISO 2720 style calibration constant C=250.
+        // EV100 = log2(E_lux * 100 / C) + user correction.
+        const ev100=Math.log2(lux/2.5)+settings.offset;
+        const shutterSeconds=(settings.aperture**2)/(2**ev100*(settings.iso/100));
+        ui.ev.textContent=ev100.toFixed(1);ui.evPill.textContent='SENSOR ESTIMATE';ui.shutter.textContent=displayShutter(shutterSeconds);
+      }
+      ui.offset.textContent=`${settings.offset>=0?'+':''}${settings.offset.toFixed(1)}`;
+      drawGraph();
+    }
+    function drawGraph(){
+      const canvas=ui.canvas;const ctx=canvas.getContext('2d');if(!ctx)return;
+      const box=canvas.getBoundingClientRect(),w=box.width||300,h=box.height||117,dpr=Math.min(window.devicePixelRatio||1,2);
+      canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);
+      ctx.clearRect(0,0,w,h);ctx.strokeStyle='#33453a';ctx.lineWidth=1;
+      for(let i=1;i<4;i++){const y=(h-12)*i/4+5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+      const data=state.history;const max=Math.max(1,...data);ui.rangeLabel.textContent=`0 – ${formatLux(max)} lx`;
+      if(!data.length){ctx.fillStyle='#718778';ctx.font='11px -apple-system, sans-serif';ctx.textAlign='center';ctx.fillText('센서 연결 후 그래프 표시',w/2,h/2);return;}
+      const left=3,right=w-3,top=6,bottom=h-7,step=(right-left)/Math.max(data.length-1,1);
+      ctx.beginPath();data.forEach((value,i)=>{const x=left+i*step,y=bottom-(value/max)*(bottom-top);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+      ctx.strokeStyle='#d4fc8f';ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();
+      if(data.length>1){ctx.lineTo(left+(data.length-1)*step,bottom);ctx.lineTo(left,bottom);ctx.closePath();const g=ctx.createLinearGradient(0,top,0,bottom);g.addColorStop(0,'#b5f56b3a');g.addColorStop(1,'#b5f56b00');ctx.fillStyle=g;ctx.fill();}
+    }
+    ui.connect.addEventListener('click',connect);
+    ui.hold.addEventListener('click',()=>{if(!state.connected)return;state.held=!state.held;setConnectedUI();toast(state.held?'측정값을 고정했어요.':'실시간 측정을 재개합니다.');});
+    ui.iso.addEventListener('change',()=>{settings.iso=Number(ui.iso.value);save();render();});
+    ui.aperture.addEventListener('change',()=>{settings.aperture=Number(ui.aperture.value);save();render();});
+    function adjust(dir){settings.offset=Math.max(-5,Math.min(5,Math.round((settings.offset+dir*.3)*10)/10));save();render();}
+    ui.minus.addEventListener('click',()=>adjust(-1));ui.plus.addEventListener('click',()=>adjust(1));
+    window.addEventListener('resize',drawGraph);
+    window.addEventListener('pagehide',()=>stopSensor(true));
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden&&state.sensor){stopSensor(true);status('측정 일시 중지','백그라운드에서 센서 사용을 중단했습니다. 화면으로 돌아오면 센서를 다시 연결해 주세요.');}
+    });
+    const cap=capabilities();if(!cap.ok){status(cap.title,cap.text,'error');ui.connect.disabled=true;ui.connect.textContent='이 브라우저는 미지원';}else{status('센서 API 감지됨','브라우저에서 조도 센서 API가 감지되었습니다. 하지만 실제 하드웨어 지원 여부는 센서 연결 후 lux 값을 받았을 때 확인할 수 있습니다.');}
+    setConnectedUI();render();
+  })();
+  </script>
+</body>
+</html>
